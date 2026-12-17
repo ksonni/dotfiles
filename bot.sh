@@ -34,6 +34,7 @@ try_cmd() {
 try_bot() {
   if [ "$yolo" = "1" ]; then
     case "$1" in
+      agy)     try_cmd agy --dangerously-skip-permissions ;;
       claude)  try_cmd claude --dangerously-skip-permissions ;;
       copilot) try_cmd copilot --yolo ;;
       codex)   try_cmd codex --yolo ;;
@@ -46,6 +47,7 @@ try_bot() {
 if [ -n "${VIMAGENT:-}" ]; then
   try_bot "$VIMAGENT"
 else
+  try_bot agy
   try_bot claude
   try_bot copilot
   try_bot codex
